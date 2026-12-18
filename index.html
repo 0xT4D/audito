@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Auditorium 3D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f12'/%3E%3Cpath d='M8 20l14 6 10-10 10 10 14-6-6 24-18 8-18-8z' fill='%23e0303d'/%3E%3C/svg%3E">
+<meta name="description" content="Securinets CTF Finals 2026: interactive 3D auditorium and team seating plan.">
+<meta name="theme-color" content="#0f0f12">
+<title>Securinets CTF Finals 2026 · Seating</title>
 <style>
   :root { --bg: rgba(18,18,22,.84); --fg:#f2efe9; --mut:#a9a39a; --acc:#e0303d; --gold:#f2b705; }
   html,body { margin:0; height:100%; overflow:hidden; background:#111; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--fg); }
@@ -49,14 +52,15 @@
 <div id="loading">Building the auditorium…</div>
 <div id="ui">
   <button id="collapse" title="Hide panel">–</button>
-  <h1>Auditorium · 3D</h1>
-  <div class="sub">Rows A–O · 3 blocks · aisles 1–4</div>
+  <h1>SECURINETS CTF Finals 2026</h1>
+  <div class="sub">Auditorium seating plan · 19–20 December 2026 · Tunisia</div>
   <div class="sec">Views</div>
   <div class="row">
     <button data-view="overview">Overview</button>
     <button data-view="plan">Top plan</button>
     <button data-view="stage">From stage</button>
     <button data-view="back">Back row</button>
+    <button data-view="outside">Outside</button>
     <button id="walkBtn">Walk (WASD)</button>
   </div>
 
