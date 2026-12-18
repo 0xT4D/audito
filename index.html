@@ -51,12 +51,6 @@
   <button id="collapse" title="Hide panel">–</button>
   <h1>Auditorium · 3D</h1>
   <div class="sub">Rows A–O · 3 blocks · aisles 1–4</div>
-  <div class="stats">
-    <div class="stat"><b id="sTotal">0</b><span>seats</span></div>
-    <div class="stat"><b id="sRes">0</b><span>reserved</span></div>
-    <div class="stat"><b id="sFree">0</b><span>free</span></div>
-  </div>
-
   <div class="sec">Views</div>
   <div class="row">
     <button data-view="overview">Overview</button>
@@ -64,24 +58,6 @@
     <button data-view="stage">From stage</button>
     <button data-view="back">Back row</button>
     <button id="walkBtn">Walk (WASD)</button>
-  </div>
-
-  <div class="sec">Find a seat</div>
-  <div class="row">
-    <select id="fBlock"><option value="L">Left</option><option value="C" selected>Center</option><option value="R">Right</option></select>
-    <select id="fRow"></select>
-    <select id="fSeat"></select>
-    <button id="fGo">View</button>
-  </div>
-
-  <div class="sec">Seats</div>
-  <div class="row">
-    <button id="resMode">Reserve mode: off</button>
-    <button id="labels" class="on">Labels</button>
-  </div>
-  <div class="row">
-    <button id="exportCsv">Export reserved (CSV)</button>
-    <button id="clearRes">Clear</button>
   </div>
 
   <div class="sec">CTF teams</div>
@@ -103,7 +79,7 @@
 
   <div id="help">
     Drag to orbit · right-drag to pan · scroll to zoom.<br>
-    Hover a seat to see its number; click it to sit there (or, in reserve mode, to mark it).<br>
+    Hover a seat to see its number; click it to sit there.<br>
     Walk mode: mouse to look, WASD to move, Shift to run, Esc to leave.
   </div>
 </div>
