@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f12'/%3E%3Cpath d='M8 20l14 6 10-10 10 10 14-6-6 24-18 8-18-8z' fill='%23e0303d'/%3E%3C/svg%3E">
+<meta name="description" content="Securinets CTF Finals 2026: proctor positions to watch team screens.">
+<meta name="theme-color" content="#0f0f12">
+<title>Securinets CTF Finals 2026 · Proctors</title>
+<style>
+  :root { --bg: rgba(18,18,22,.84); --fg:#f2efe9; --mut:#a9a39a; --acc:#e0303d; --gold:#f2b705; }
+  html,body { margin:0; height:100%; overflow:hidden; background:#111; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--fg); }
+  canvas { display:block; }
+  #ui { position:fixed; top:14px; left:14px; width:276px; background:var(--bg); backdrop-filter: blur(8px);
+        border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:14px 14px 12px; font-size:13px; box-shadow:0 8px 30px rgba(0,0,0,.4); }
+  #ui h1 { font-size:15px; margin:0 0 2px; letter-spacing:.3px; }
+  #ui .sub { color:var(--mut); font-size:12px; margin-bottom:10px; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; }
+  .sec { color:var(--mut); font-size:11px; text-transform:uppercase; letter-spacing:.8px; margin:12px 0 4px; }
+  button, select { font:inherit; color:var(--fg); background:#2a2a31; border:1px solid #3a3a44; border-radius:7px; padding:5px 8px; }
+  button { cursor:pointer; }
+  button:hover { background:#34343d; }
+  button.on { background:var(--acc); border-color:var(--acc); }
+  select { padding:4px 4px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:4px 0 2px; }
+  .stat { background:#24242a; border-radius:8px; padding:6px; text-align:center; }
+  .stat b { display:block; font-size:16px; }
+  .stat span { font-size:10.5px; color:var(--mut); }
+  #tip { position:fixed; pointer-events:none; background:#fff; color:#111; padding:4px 8px; border-radius:6px; font-size:12.5px; font-weight:600;
+         transform:translate(12px,12px); display:none; white-space:nowrap; box-shadow:0 3px 12px rgba(0,0,0,.35); }
+  #banner { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); background:var(--bg); border:1px solid rgba(255,255,255,.1);
+            padding:8px 14px; border-radius:10px; display:none; font-size:13px; white-space:nowrap; }
+  #banner button { margin-left:10px; }
+  #help { color:var(--mut); font-size:11.5px; line-height:1.45; margin-top:10px; }
+  #collapse { position:absolute; top:10px; right:10px; padding:2px 8px; }
+  #ui.min > *:not(h1):not(#collapse) { display:none; }
+  #cross { position:fixed; left:50%; top:50%; width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%; background:rgba(255,255,255,.8); display:none; pointer-events:none; }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:#111; color:var(--mut); font-size:14px; letter-spacing:.5px; transition:opacity .6s; z-index:10; }
+  #procList { max-height:230px; overflow:auto; margin-top:4px; border-radius:8px; background:#1d1d22; }
+  #procList div { padding:5px 8px; cursor:pointer; font-size:12px; border-bottom:1px solid #26262c; line-height:1.35; }
+  #procList div:hover { background:#2a2a31; }
+  #procList b { color:#00e5ff; margin-right:4px; }
+  #procList span { color:var(--mut); display:block; font-size:11px; margin-top:2px; }
+  #procList span:hover { color:#00e5ff; }
+  #procNote { color:var(--mut); font-size:11px; line-height:1.4; margin:4px 0 0; }
+  #teamList { max-height:150px; overflow:auto; margin-top:4px; border-radius:8px; background:#1d1d22; }
+  #teamList div { display:flex; align-items:center; gap:7px; padding:4px 8px; cursor:pointer; font-size:12px; border-bottom:1px solid #26262c; }
+  #teamList div:hover { background:#2a2a31; }
+  #teamList i { width:10px; height:10px; border-radius:3px; flex:none; }
+  #teamList span { color:var(--mut); margin-left:auto; white-space:nowrap; font-size:11px; }
+  #ui { max-height:calc(100vh - 28px); overflow:auto; }
+  #fps { position:fixed; right:12px; top:10px; color:var(--mut); font-size:11px; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+
+<div id="loading">Building the auditorium…</div>
+<div id="ui">
+  <button id="collapse" title="Hide panel">–</button>
+  <h1>SECURINETS CTF Finals 2026</h1>
+  <div class="sub">Proctor plan · 19–20 December 2026 · Tunisia</div>
+  <div class="sec">Views</div>
+  <div class="row">
+    <button data-view="overview">Overview</button>
+    <button data-view="plan">Top plan</button>
+    <button data-view="stage">From stage</button>
+    <button data-view="back">Back row</button>
+    <button data-view="outside">Outside</button>
+    <button id="walkBtn">Walk (WASD)</button>
+  </div>
+
+  <div class="sec">Proctors</div>
+  <div class="row">
+    <button id="procBtn" class="on">Proctors: on</button>
+    <button id="linesBtn" class="on">Sight lines</button>
+  </div>
+  <div id="procList"></div>
+  <div id="procNote"></div>
+
+  <div class="sec">CTF teams</div>
+  <div class="row">
+    <button id="teamsBtn" class="on">Team plan: on</button>
+  </div>
+  <div id="teamList"></div>
+
+  <div class="sec">Display</div>
+  <div class="row">
+    <select id="quality">
+      <option value="auto" selected>Quality: auto</option>
+      <option value="high">Quality: high</option>
+      <option value="low">Quality: fast</option>
+    </select>
+    <button id="lightsBtn" class="on">House lights</button>
+  </div>
+
+  <div id="help">
+    Drag to orbit · right-drag to pan · scroll to zoom.<br>
+    Cyan figures = where a proctor stands. Click a proctor stop to see what they see.<br>
+    Hover a seat to see its number; click it to sit there.<br>
+    Walk mode: mouse to look, WASD to move, Shift to run, Esc to leave.
+  </div>
+</div>
+<div id="tip"></div>
+<div id="cross"></div>
+<div id="fps"></div>
+<div id="banner"><span id="bannerText"></span><button id="exitSeat">Exit (Esc)</button></div>
+
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
